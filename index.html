@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迷宮搜尋實驗室｜BFS × DFS</title>
+<link rel="stylesheet" href="style.css">
+<script src="maze.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <h1>迷宮搜尋實驗室</h1>
+  <p>同一張圖、同一個起點，比較廣度優先搜尋（BFS）和深度優先搜尋（DFS）。</p>
+</header>
+<section class="panel" aria-labelledby="experiment">
+  <h2 id="experiment">六起點對照</h2>
+  <div class="controls">
+    <label>迷宮<select id="map">
+      <option value="0">教材原圖</option>
+      <option value="1">出口開通</option>
+      <option value="2" selected>出口開通＋捷徑</option>
+    </select></label>
+    <label>起點（列, 欄）<select id="start"></select></label>
+    <button id="run" type="button">重跑全部六起點</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="legend"><strong>S</strong> 起點　<strong>E</strong> 終點　<span class="sample wall"></span> 牆　<span class="sample path"></span> 路徑　數字為取出格子的順序</p>
+  <div class="boards">
+    <figure>
+      <figcaption><strong>BFS</strong> · 佇列，先進先出 <span id="bfs-stat"></span></figcaption>
+      <div id="bfs" class="board" aria-label="BFS 走訪順序"></div>
+    </figure>
+    <figure>
+      <figcaption><strong>DFS</strong> · 堆疊，後進先出 <span id="dfs-stat"></span></figcaption>
+      <div id="dfs" class="board" aria-label="DFS 走訪順序"></div>
+    </figure>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>目前地圖的六組實測結果</caption>
+      <thead><tr><th scope="col">起點</th><th scope="col">BFS 步數</th><th scope="col">BFS 走訪</th><th scope="col">DFS 步數</th><th scope="col">DFS 走訪</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+</section>
+<section class="panel notes" aria-labelledby="notes">
+  <h2 id="notes">做法與實驗觀察</h2>
+  <p><strong>控制條件。</strong> 每組從單一起點獨立搜尋。座標從 0 起算，終點固定在 (4, 9)。只能上下左右移動，每步成本為 1。兩法照上、下、左、右順序加入鄰格，在格子首次加入時記錄前一格，防止重複加入。取出終點後停止，再沿前一格反向回溯。</p>
+  <p><strong>BFS 為何保證最短。</strong> 佇列會先處理距起點 d 步的格子，才處理它們發現的 d+1 步格子。若終點有更短的路，理應在較早的一層就取出。DFS 優先處理最後加入的分支，遇到終點就停止，因此可能先走到繞路。</p>
+  <p><strong>無解測試。</strong> 教材原圖的終點上方與左方是牆，右方與下方是邊界。六組起點各自跑完都找不到路，兩法都走訪 32 格，回傳步數 −1 和空路徑。把 (3, 9) 打通後，六組都有解。</p>
+  <p><strong>捷徑實驗。</strong> 再打通 (3, 7) 後，從 (4, 7) 出發，BFS 走 4 步、走訪 11 格，DFS 走 14 步、走訪 27 格。從 (2, 2) 出發則是 BFS 走訪 31 格、DFS 走訪 30 格，但 BFS 的路短 2 步。走訪格數和路徑長度需要分開衡量。</p>
+  <p><strong>使用情境。</strong> 等成本移動需要最少步數時選 BFS。只需確認可達，或要探索分支、做回溯時可選 DFS。以可走格與相鄰連線作為 V、E，兩法時間上界都是 O(V+E)，追蹤走訪、前一格和待處理格也都需要 O(V) 空間。</p>
+  <p><a href="https://sglin7222.github.io/ds-games/games/07-bfs-maze.html">課程參考教材</a> · <a href="maze.cpp">C++ 對照程式</a></p>
+</section>
+</main>
+</body>
+</html>
