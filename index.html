@@ -3,19 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>迷宮搜尋實驗室｜BFS × DFS</title>
+<title>校園圖走訪實驗室｜BFS × DFS</title>
 <link rel="stylesheet" href="style.css">
 <script src="maze.js" defer></script>
 <script src="app.js" defer></script>
+<script src="graph.js" defer></script>
 </head>
 <body>
 <main>
 <header>
-  <h1>迷宮搜尋實驗室</h1>
-  <p>同一張圖、同一個起點，比較廣度優先搜尋（BFS）和深度優先搜尋（DFS）。</p>
+  <h1>校園圖走訪實驗室</h1>
+  <p>從 A～F 分別走訪第 22 關的校園圖，比較 BFS 的佇列與 DFS 的堆疊。</p>
 </header>
+<section class="panel" aria-labelledby="campus-title">
+  <h2 id="campus-title">第 22 關｜海大校園圖</h2>
+  <p>6 個頂點、9 條無向邊。遇到多個鄰點時，依 A～F 的字母順序檢查。</p>
+  <canvas id="campus-graph" width="560" height="280" aria-label="校園圖。連線列在下方。"></canvas>
+  <p>連線 A–B、A–C、B–C、B–D、C–D、C–E、D–E、D–F、E–F</p>
+  <div class="controls">
+    <label>起點<select id="graph-start"></select></label>
+    <label>演算法<select id="graph-mode">
+      <option value="bfs">BFS（佇列）</option>
+      <option value="dfs">DFS（遞迴呼叫堆疊）</option>
+      <option value="push">DFS（入堆疊就標記）</option>
+    </select></label>
+    <button id="graph-prev" type="button">上一步</button>
+    <button id="graph-next" type="button">下一步</button>
+    <button id="graph-play" type="button">播放</button>
+    <button id="graph-reset" type="button">重設</button>
+  </div>
+  <div class="graph-state" aria-live="polite">
+    <strong id="graph-step"></strong>
+    <p id="graph-frontier"></p>
+    <p id="graph-order"></p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>六個起點的 12 組走訪順序</caption>
+      <thead><tr><th scope="col">起點</th><th scope="col">BFS</th><th scope="col">DFS（遞迴）</th></tr></thead>
+      <tbody id="graph-results"></tbody>
+    </table>
+  </div>
+  <h3>走訪觀察</h3>
+  <p><strong>BFS 按距離往外擴。</strong>從 D 出發時，先走訪距離 1 的 B、C、E、F，再走訪距離 2 的 A。佇列先進先出，距離 d 的頂點都會在距離 d+1 的頂點之前取出，所以第一次發現一個頂點時，就得到從起點到它的最少邊數。</p>
+  <p><strong>遞迴 DFS 沿一條路深入。</strong>進入頂點時標記並壓入呼叫堆疊。找到第一個未拜訪的鄰點就深入，返回後才繼續檢查其他鄰點。每個頂點的鄰點都處理完才離開堆疊。</p>
+  <p id="graph-comparison"></p>
+  <p>使用鄰接串列，兩種走訪都花 O(V+E) 時間。這張無向圖有 6 個頂點與 9 條邊，每條邊會出現在兩個鄰接串列中。標記和佇列或堆疊共需 O(V) 額外空間。</p>
+  <p><a href="https://sglin7222.github.io/ds-games/games/22-graph-traversal.html">第 22 關課程教材</a></p>
+</section>
 <section class="panel" aria-labelledby="experiment">
-  <h2 id="experiment">六起點對照</h2>
+  <h2 id="experiment">延伸實驗｜迷宮六起點對照</h2>
   <div class="controls">
     <label>迷宮<select id="map">
       <option value="0">教材原圖</option>

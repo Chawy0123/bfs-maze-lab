@@ -33,5 +33,10 @@ th, td { border-bottom: 1px solid #dce0ed; text-align: center; padding: 7px 4px;
 th:first-child { text-align: left; }
 thead, .selected { background: #f0f0fd; }
 .notes { margin-top: 16px; }
+.panel + .panel { margin-top: 16px; }
+#campus-graph { display: block; width: 100%; max-width: 560px; height: auto; margin: 12px 0; background: #f7f8fc; border-radius: 10px; }
+.graph-state { margin-top: 16px; padding: 10px 14px; background: #f0f0fd; border-left: 3px solid #6266bb; }
+.graph-state p { margin: 4px 0; }
+button:disabled { opacity: .5; cursor: default; }
 a { color: #343787; }
 @media (max-width: 740px) { .boards { grid-template-columns: 1fr; } }
